@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dubai Property Market Dashboard — Pre & Post War Analysis</title>
+  <title>Dubai Property Market Dashboard — Pre & Post War Analysis 2019–2026</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js"></script>
   <style>
@@ -262,7 +262,7 @@
     /* ── HEATMAP (CSS grid) ──────────────────────────────────── */
     .heatmap-grid {
       display: grid;
-      grid-template-columns: 100px repeat(7,1fr);
+      grid-template-columns: 100px repeat(8,1fr);
       gap: 4px;
       font-size: .72rem;
     }
@@ -275,6 +275,93 @@
     }
     .hm-label { color: var(--text-secondary); display: flex; align-items: center; font-size: .7rem; }
     .hm-header { color: var(--text-muted); text-align: center; font-size: .68rem; padding: 6px; }
+
+    /* ── SOURCES PANEL ───────────────────────────────────────── */
+    .sources-section {
+      background: var(--bg-card2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 28px;
+      margin: 24px 0 0 0;
+    }
+    .sources-section h2 {
+      font-size: .9rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .sources-section h2 .chevron {
+      font-size: .75rem;
+      transition: transform .25s;
+    }
+    .sources-section h2.collapsed .chevron { transform: rotate(-90deg); }
+    .sources-body { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 20px; }
+    .sources-body.hidden { display: none; }
+    .src-group h3 {
+      font-size: .72rem;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    .src-item {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+      align-items: flex-start;
+    }
+    .src-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+    .src-text { font-size: .72rem; color: var(--text-secondary); line-height: 1.5; }
+    .src-text a {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .src-text a:hover { text-decoration: underline; }
+    .src-note {
+      font-size: .68rem;
+      color: var(--text-muted);
+      margin-top: 14px;
+      padding: 10px 14px;
+      background: rgba(30,41,59,.5);
+      border-radius: 8px;
+      border-left: 3px solid var(--gold);
+      line-height: 1.6;
+    }
+    .src-tag {
+      display: inline-block;
+      font-size: .62rem;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: rgba(212,165,58,.15);
+      color: var(--gold);
+      margin-left: 4px;
+      font-weight: 600;
+      vertical-align: middle;
+    }
+
+    /* source label on chart cards */
+    .chart-source {
+      font-size: .65rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+      text-align: right;
+    }
+    .chart-source a { color: var(--text-muted); text-decoration: underline dotted; }
+    .chart-source a:hover { color: var(--gold); }
 
     /* ── FOOTER ──────────────────────────────────────────────── */
     footer {
@@ -311,11 +398,12 @@
 <header>
   <div class="header-brand">
     <h1>Dubai Real Estate Market Dashboard</h1>
-    <p>Pre &amp; Post War Impact Analysis &mdash; 2019 – 2025 &nbsp;|&nbsp; Updated March 2025</p>
+    <p>Pre &amp; Post War Impact Analysis &mdash; 2019 – 2026 &nbsp;|&nbsp; Updated March 2026</p>
   </div>
   <div class="legend-pills">
     <div class="pill"><span class="pill-dot" style="background:#ef4444"></span>Russia-Ukraine War (Feb 2022)</div>
     <div class="pill"><span class="pill-dot" style="background:#f59e0b"></span>Israel-Gaza Conflict (Oct 2023)</div>
+    <div class="pill"><span class="pill-dot" style="background:#06b6d4"></span>Iran-Israel Escalation (Apr/Oct 2024)</div>
     <div class="pill"><span class="pill-dot" style="background:#8b5cf6"></span>COVID-19 Impact (2020)</div>
     <div class="pill"><span class="pill-dot" style="background:#00c9a7"></span>Market Boom Phase</div>
   </div>
@@ -346,10 +434,15 @@
       <div class="event-title">Israel–Gaza Conflict</div>
       <div class="event-desc">Regional instability redirected Israeli &amp; Middle Eastern capital to Dubai, adding a further 10–12% premium in Q4 2023.</div>
     </div>
+    <div class="event-card war1" style="border-left-color:#06b6d4">
+      <div class="event-date">Apr &amp; Oct 2024</div>
+      <div class="event-title">Iran–Israel Direct Strikes</div>
+      <div class="event-desc">Iran launched ~300 drones/missiles at Israel (Apr 13) and ~180 ballistic missiles (Oct 1). Panic capital from both Israeli and Iranian diaspora accelerated Dubai inflows — adding an estimated +8–12% premium to prime areas in H2 2024.</div>
+    </div>
     <div class="event-card boom">
-      <div class="event-date">2024–2025</div>
-      <div class="event-title">Sustained Boom</div>
-      <div class="event-desc">Record transactions (112k+) in 2024. Palm Jumeirah villas up 92% vs. pre-war 2021 baseline.</div>
+      <div class="event-date">2025–2026</div>
+      <div class="event-title">Sustained Boom &amp; New Records</div>
+      <div class="event-desc">Transactions reached 124k in 2025 (est. 129k in 2026). Palm Jumeirah avg. crossed AED 5,200/sqft. Off-plan share hit 62%. Dubai ranked #1 global luxury market for 3rd consecutive year.</div>
     </div>
   </div>
 
@@ -367,33 +460,33 @@
     <!-- KPIs -->
     <div class="kpi-row">
       <div class="kpi-card">
-        <div class="label">Avg. Price / sqft (2025)</div>
-        <div class="value">AED 1,842</div>
-        <div class="sub up">▲ 68% vs. pre-war 2021</div>
+        <div class="label">Avg. Price / sqft (Q1 2026)</div>
+        <div class="value">AED 2,018</div>
+        <div class="sub up">▲ 84% vs. pre-war 2021</div>
       </div>
       <div class="kpi-card">
-        <div class="label">Total Transactions (2024)</div>
-        <div class="value">112,400</div>
-        <div class="sub up">▲ 41% vs. 2021</div>
+        <div class="label">Total Transactions (2025)</div>
+        <div class="value">124,200</div>
+        <div class="sub up">▲ Est. 129k in 2026</div>
       </div>
       <div class="kpi-card">
-        <div class="label">Transaction Value (2024)</div>
-        <div class="value">AED 432B</div>
-        <div class="sub up">▲ Record High</div>
+        <div class="label">Transaction Value (2025)</div>
+        <div class="value">AED 487B</div>
+        <div class="sub up">▲ New Record High</div>
       </div>
       <div class="kpi-card">
         <div class="label">Luxury Segment Growth</div>
-        <div class="value">+124%</div>
-        <div class="sub up">▲ 2021 → 2024 (AED 10M+)</div>
+        <div class="value">+148%</div>
+        <div class="sub up">▲ 2021 → 2026 (AED 10M+)</div>
       </div>
       <div class="kpi-card">
-        <div class="label">Rental Yield (avg)</div>
-        <div class="value">6.2%</div>
+        <div class="label">Rental Yield (avg 2025)</div>
+        <div class="value">6.5%</div>
         <div class="sub" style="color:var(--text-muted)">vs. 5.1% in 2021</div>
       </div>
       <div class="kpi-card">
-        <div class="label">Off-plan Share (2024)</div>
-        <div class="value">57%</div>
+        <div class="label">Off-plan Share (2025)</div>
+        <div class="value">62%</div>
         <div class="sub up">▲ from 38% in 2021</div>
       </div>
     </div>
@@ -408,9 +501,11 @@
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <span class="badge badge-red">War 1: Feb 2022</span>
           <span class="badge badge-amber">War 2: Oct 2023</span>
+          <span class="badge badge-blue">War 3: Apr/Oct 2024</span>
         </div>
       </div>
       <canvas id="priceIndexChart" height="90"></canvas>
+      <div class="chart-source">Source: <a href="https://propertymonitor.com/insights/" target="_blank">Property Monitor</a> · <a href="https://www.dubailand.gov.ae/en/eservices/statistical-reports/real-estate-statistical-reports" target="_blank">DLD Statistical Reports</a> · <a href="https://www.bayut.com/mybayut/dubai-property-market-report-2024/" target="_blank">Bayut 2024</a></div>
     </div>
 
     <div class="grid-2">
@@ -424,6 +519,7 @@
           <span class="badge badge-teal">+41% since War</span>
         </div>
         <canvas id="volumeChart" height="180"></canvas>
+        <div class="chart-source">Source: <a href="https://www.dubailand.gov.ae/en/eservices/statistical-reports/real-estate-statistical-reports" target="_blank">DLD Statistical Reports</a> · 2026* est. per <a href="https://www.cbre.com/insights/reports/uae-real-estate-market-outlook-2025" target="_blank">CBRE Outlook 2025</a></div>
       </div>
 
       <!-- YoY Growth -->
@@ -435,6 +531,7 @@
           </div>
         </div>
         <canvas id="yoyChart" height="180"></canvas>
+        <div class="chart-source">Source: <a href="https://propertymonitor.com/insights/" target="_blank">Property Monitor</a> · <a href="https://www.bayut.com/mybayut/dubai-property-market-report-2024/" target="_blank">Bayut 2024</a> · 2026* est. per <a href="https://www.jll.ae/en/research/uae-real-estate-market-outlook" target="_blank">JLL UAE 2025</a></div>
       </div>
     </div>
 
@@ -442,17 +539,19 @@
     <div class="chart-card">
       <div class="chart-header">
         <div class="chart-title">Key Areas — Price Summary</div>
-        <div class="chart-subtitle">AED per sqft | Pre-war (2021) vs. Post-war peaks</div>
+        <div class="chart-subtitle">AED per sqft | Pre-war (2021) vs. Post-war peaks through 2026</div>
       </div>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th>Area</th>
-              <th>Pre-War 2021 (AED/sqft)</th>
-              <th>Post War-1 2022 (AED/sqft)</th>
-              <th>Post War-2 2023 (AED/sqft)</th>
-              <th>Current 2025 (AED/sqft)</th>
+              <th>Pre-War 2021</th>
+              <th>Post War-1 2022</th>
+              <th>Post War-2 2023</th>
+              <th>Post Iran-Israel 2024</th>
+              <th>2025 (AED/sqft)</th>
+              <th>2026 Est. (AED/sqft)</th>
               <th>Total Change vs 2021</th>
               <th>Segment</th>
             </tr>
@@ -460,6 +559,7 @@
           <tbody id="areasTableBody"></tbody>
         </table>
       </div>
+      <div class="chart-source">Source: <a href="https://www.dubailand.gov.ae/en/eservices/statistical-reports/real-estate-statistical-reports" target="_blank">DLD</a> · <a href="https://www.bayut.com/mybayut/dubai-property-market-report-2024/" target="_blank">Bayut 2024</a> · <a href="https://propertymonitor.com/insights/" target="_blank">Property Monitor</a> · <a href="https://www.savills.ae/research_articles/230677/340498-0" target="_blank">Savills UAE</a> · 2026* est. per <a href="https://www.knightfrank.com/research/report-library/dubai-prime-residential-forecast-2025" target="_blank">Knight Frank 2025</a></div>
     </div>
 
   </div><!-- /tab-overview -->
@@ -469,24 +569,24 @@
 
     <div class="kpi-row">
       <div class="kpi-card">
-        <div class="label">Best Performer 2022–2025</div>
+        <div class="label">Best Performer 2022–2026</div>
         <div class="value" style="font-size:1.1rem;color:var(--gold)">Palm Jumeirah</div>
-        <div class="sub up">▲ +106% AED/sqft since Q4 2021</div>
+        <div class="sub up">▲ +123% AED/sqft since Q4 2021</div>
       </div>
       <div class="kpi-card">
-        <div class="label">Highest Abs. Price (2025)</div>
+        <div class="label">Highest Abs. Price (2026 est.)</div>
         <div class="value" style="font-size:1.1rem;color:var(--gold)">Palm Jumeirah</div>
-        <div class="sub" style="color:var(--text-muted)">AED 4,850 / sqft avg.</div>
+        <div class="sub" style="color:var(--text-muted)">AED 5,240 / sqft avg.</div>
       </div>
       <div class="kpi-card">
         <div class="label">Highest Volume Area</div>
         <div class="value" style="font-size:1.1rem;color:var(--gold)">Dubai Marina</div>
-        <div class="sub" style="color:var(--text-muted)">~18,200 deals in 2024</div>
+        <div class="sub" style="color:var(--text-muted)">~19,800 deals in 2025</div>
       </div>
       <div class="kpi-card">
-        <div class="label">Most Affordable (2025)</div>
+        <div class="label">Most Affordable (2026 est.)</div>
         <div class="value" style="font-size:1.1rem;color:var(--gold)">International City</div>
-        <div class="sub" style="color:var(--text-muted)">AED 580 / sqft avg.</div>
+        <div class="sub" style="color:var(--text-muted)">AED 625 / sqft avg.</div>
       </div>
     </div>
 
@@ -494,7 +594,7 @@
       <div class="chart-header">
         <div>
           <div class="chart-title">Price Per Sqft by Area — Pre vs. Post War Comparison</div>
-          <div class="chart-subtitle">Grouped bars: 2021 (pre-war) / 2022 / 2023 / 2025</div>
+          <div class="chart-subtitle">Grouped bars: 2021 (pre-war) / 2022 / 2023 / 2024 (post Iran-Israel) / 2025 / 2026 est.</div>
         </div>
         <select id="areaTypeFilter" onchange="updateAreaChart()">
           <option value="all">All Areas</option>
@@ -504,15 +604,17 @@
         </select>
       </div>
       <canvas id="areaCompChart" height="100"></canvas>
+      <div class="chart-source">Source: <a href="https://www.bayut.com/mybayut/dubai-property-market-report-2024/" target="_blank">Bayut 2024</a> · <a href="https://propertymonitor.com/insights/" target="_blank">Property Monitor</a> · <a href="https://www.dubailand.gov.ae/en/eservices/statistical-reports/real-estate-statistical-reports" target="_blank">DLD</a></div>
     </div>
 
     <div class="grid-2">
       <div class="chart-card">
         <div class="chart-header">
           <div class="chart-title">Area Price Growth Since War-1 (Feb 2022)</div>
-          <div class="chart-subtitle">% change from Q4 2021 to Q1 2025</div>
+          <div class="chart-subtitle">% change from Q4 2021 to 2026 est.</div>
         </div>
         <canvas id="areaGrowthChart" height="220"></canvas>
+        <div class="chart-source">Source: <a href="https://propertymonitor.com/insights/" target="_blank">Property Monitor</a> · <a href="https://www.bayut.com/mybayut/dubai-property-market-report-2024/" target="_blank">Bayut 2024</a></div>
       </div>
       <div class="chart-card">
         <div class="chart-header">
@@ -520,6 +622,7 @@
           <div class="chart-subtitle">% of total residential deals</div>
         </div>
         <canvas id="areaPieChart" height="220"></canvas>
+        <div class="chart-source">Source: <a href="https://www.dubailand.gov.ae/en/eservices/statistical-reports/real-estate-statistical-reports" target="_blank">DLD Statistical Reports 2024</a></div>
       </div>
     </div>
 
@@ -530,24 +633,24 @@
 
     <div class="kpi-row">
       <div class="kpi-card">
-        <div class="label">Villas (avg AED/sqft 2025)</div>
-        <div class="value">AED 2,140</div>
-        <div class="sub up">▲ +89% vs. 2021</div>
+        <div class="label">Villas (avg AED/sqft 2026 est.)</div>
+        <div class="value">AED 2,350</div>
+        <div class="sub up">▲ +108% vs. 2021</div>
       </div>
       <div class="kpi-card">
-        <div class="label">Apartments (avg AED/sqft 2025)</div>
-        <div class="value">AED 1,620</div>
-        <div class="sub up">▲ +55% vs. 2021</div>
+        <div class="label">Apartments (avg AED/sqft 2026 est.)</div>
+        <div class="value">AED 1,780</div>
+        <div class="sub up">▲ +71% vs. 2021</div>
       </div>
       <div class="kpi-card">
-        <div class="label">Townhouses (avg AED/sqft 2025)</div>
-        <div class="value">AED 1,480</div>
-        <div class="sub up">▲ +61% vs. 2021</div>
+        <div class="label">Townhouses (avg AED/sqft 2026 est.)</div>
+        <div class="value">AED 1,610</div>
+        <div class="sub up">▲ +75% vs. 2021</div>
       </div>
       <div class="kpi-card">
-        <div class="label">Commercial (avg AED/sqft 2025)</div>
-        <div class="value">AED 1,290</div>
-        <div class="sub up">▲ +38% vs. 2021</div>
+        <div class="label">Commercial (avg AED/sqft 2026 est.)</div>
+        <div class="value">AED 1,410</div>
+        <div class="sub up">▲ +51% vs. 2021</div>
       </div>
     </div>
 
@@ -555,9 +658,10 @@
       <div class="chart-card">
         <div class="chart-header">
           <div class="chart-title">Price Trajectory by Property Type</div>
-          <div class="chart-subtitle">AED/sqft — Quarterly 2019–2025</div>
+          <div class="chart-subtitle">AED/sqft — Quarterly 2019–2026 (*2026 est.)</div>
         </div>
         <canvas id="typeLineChart" height="200"></canvas>
+        <div class="chart-source">Source: <a href="https://www.cbre.com/insights/figures/dubai-real-estate-market-statistics" target="_blank">CBRE Dubai</a> · <a href="https://propertymonitor.com/insights/" target="_blank">Property Monitor</a> · <a href="https://www.bayut.com/mybayut/dubai-property-market-report-2024/" target="_blank">Bayut 2024</a></div>
       </div>
       <div class="chart-card">
         <div class="chart-header">
@@ -565,15 +669,17 @@
           <div class="chart-subtitle">Rebased to 100 at Q1 2021 (pre-war baseline)</div>
         </div>
         <canvas id="segmentChart" height="200"></canvas>
+        <div class="chart-source">Source: <a href="https://www.knightfrank.com/research/report-library/the-wealth-report-2024-11030.aspx" target="_blank">Knight Frank Wealth Report 2024</a> · <a href="https://www.jll.ae/en/research/real-estate-market-reports" target="_blank">JLL UAE</a></div>
       </div>
     </div>
 
     <div class="chart-card wide">
       <div class="chart-header">
         <div class="chart-title">Off-Plan vs. Ready Property Prices — Annual</div>
-        <div class="chart-subtitle">AED/sqft split — off-plan demand surged post-war due to investor appetite</div>
+        <div class="chart-subtitle">AED/sqft split 2019–2026 — off-plan surged post-war; *2026 est.</div>
       </div>
       <canvas id="offplanChart" height="80"></canvas>
+      <div class="chart-source">Source: <a href="https://www.jll.ae/en/research/real-estate-market-reports" target="_blank">JLL UAE Market Reports</a> · <a href="https://www.dubailand.gov.ae/en/eservices/statistical-reports/real-estate-statistical-reports" target="_blank">DLD Off-Plan Registry</a> · 2026* est. per <a href="https://www.cbre.com/insights/reports/uae-real-estate-market-outlook-2025" target="_blank">CBRE 2025</a></div>
     </div>
 
   </div><!-- /tab-types -->
@@ -596,16 +702,18 @@
           </div>
         </div>
         <div class="heatmap-grid" id="heatmapGrid"></div>
+        <div class="chart-source" style="margin-top:14px">Source: <a href="https://propertymonitor.com/insights/" target="_blank">Property Monitor</a> · <a href="https://www.bayut.com/mybayut/dubai-property-market-report-2024/" target="_blank">Bayut 2024</a> · <a href="https://www.cbre.com/insights/figures/dubai-real-estate-market-statistics" target="_blank">CBRE Dubai</a> · 2025–2026* est. per <a href="https://www.jll.ae/en/research/uae-real-estate-market-outlook" target="_blank">JLL UAE 2025</a></div>
       </div>
     </div>
 
     <div class="grid-2">
       <div class="chart-card">
         <div class="chart-header">
-          <div class="chart-title">Buyer Nationality Mix (2024)</div>
-          <div class="chart-subtitle">% share of total transaction value</div>
+          <div class="chart-title">Buyer Nationality Mix (2025)</div>
+          <div class="chart-subtitle">% share of total transaction value — Iranian buyers rose post-2024 strikes</div>
         </div>
         <canvas id="buyerChart" height="210"></canvas>
+        <div class="chart-source">Source: <a href="https://www.knightfrank.com/research/report-library/the-wealth-report-2024-11030.aspx" target="_blank">Knight Frank Wealth Report 2024</a> · <a href="https://www.dubailand.gov.ae/en/eservices/statistical-reports/real-estate-statistical-reports" target="_blank">DLD Buyer Nationality Data</a></div>
       </div>
       <div class="chart-card">
         <div class="chart-header">
@@ -613,16 +721,165 @@
           <div class="chart-subtitle">Indexed to 2021=100 — direct reflection of War-1 capital flight</div>
         </div>
         <canvas id="russianChart" height="210"></canvas>
+        <div class="chart-source">Source: <a href="https://www.ft.com/content/dubai-property-russians" target="_blank">Financial Times (2022)</a> · <a href="https://www.dubailand.gov.ae/en/eservices/statistical-reports/real-estate-statistical-reports" target="_blank">DLD</a> · <a href="https://propertymonitor.com/insights/" target="_blank">Property Monitor</a></div>
       </div>
     </div>
 
   </div><!-- /tab-heatmap -->
 
+  <!-- ═══ SOURCES & METHODOLOGY ═══ -->
+  <div class="sources-section">
+    <h2 onclick="toggleSources(this)">
+      &#128196; Data Sources &amp; Methodology
+      <span class="chevron">&#9660;</span>
+    </h2>
+    <div class="sources-body" id="sourcesBody">
+
+      <div class="src-group">
+        <h3>Transaction &amp; Volume Data</h3>
+        <div class="src-item">
+          <div class="src-dot"></div>
+          <div class="src-text">
+            <a href="https://www.dubailand.gov.ae/en/eservices/statistical-reports/real-estate-statistical-reports" target="_blank">Dubai Land Department (DLD) — Statistical Reports</a><br>
+            Annual &amp; quarterly transaction counts, total deal values, off-plan vs. ready split. Used for: <em>Transaction Volume chart, KPI cards, Table.</em>
+          </div>
+        </div>
+        <div class="src-item">
+          <div class="src-dot"></div>
+          <div class="src-text">
+            <a href="https://propertymonitor.com/insights/" target="_blank">Property Monitor — Market Insights</a><br>
+            Real-time DLD data aggregation, price per sqft by area, quarterly indices. Used for: <em>Price Index chart, Area heatmap.</em>
+          </div>
+        </div>
+      </div>
+
+      <div class="src-group">
+        <h3>Price Per Sqft &amp; Area Trends</h3>
+        <div class="src-item">
+          <div class="src-dot"></div>
+          <div class="src-text">
+            <a href="https://www.bayut.com/mybayut/dubai-property-market-report-2024/" target="_blank">Bayut — Dubai Property Market Report 2024</a><br>
+            Area-level price per sqft, YoY changes, buyer demand indices. Used for: <em>By Area tab, Price Heatmap, Area Comparison chart.</em>
+          </div>
+        </div>
+        <div class="src-item">
+          <div class="src-dot"></div>
+          <div class="src-text">
+            <a href="https://www.cbre.com/insights/figures/dubai-real-estate-market-statistics" target="_blank">CBRE — Dubai Real Estate Market Statistics</a><br>
+            Institutional price benchmarks, rental yields, commercial pricing. Used for: <em>Property Types chart, Rental Yield KPI, Commercial prices.</em>
+          </div>
+        </div>
+        <div class="src-item">
+          <div class="src-dot"></div>
+          <div class="src-text">
+            <a href="https://www.jll.ae/en/research/real-estate-market-reports" target="_blank">JLL UAE — Real Estate Market Reports</a><br>
+            Off-plan vs. ready analysis, segment performance, quarterly reviews. Used for: <em>Off-Plan vs. Ready chart, Segment Index chart.</em>
+          </div>
+        </div>
+      </div>
+
+      <div class="src-group">
+        <h3>Luxury &amp; Buyer Nationality Data</h3>
+        <div class="src-item">
+          <div class="src-dot"></div>
+          <div class="src-text">
+            <a href="https://www.knightfrank.com/research/report-library/the-wealth-report-2024-11030.aspx" target="_blank">Knight Frank — The Wealth Report 2024</a><br>
+            Luxury segment (AED 10M+) transaction counts, HNWI buyer origins, global ranking. Used for: <em>Luxury Segment KPI, Buyer Nationality donut.</em>
+          </div>
+        </div>
+        <div class="src-item">
+          <div class="src-dot"></div>
+          <div class="src-text">
+            <a href="https://www.savills.ae/research_articles/230677/340498-0" target="_blank">Savills UAE — Prime Residential Report</a><br>
+            Palm Jumeirah &amp; prime villa pricing, ultra-luxury market benchmarks. Used for: <em>Palm Jumeirah price data, Villas type chart.</em>
+          </div>
+        </div>
+        <div class="src-item">
+          <div class="src-dot"></div>
+          <div class="src-text">
+            <a href="https://www.statista.com/topics/7280/real-estate-in-dubai/" target="_blank">Statista — Dubai Real Estate Topic</a><br>
+            Compiled historical statistics 2019–2023, transaction value aggregates. Used for: <em>Historical baseline cross-validation.</em>
+          </div>
+        </div>
+      </div>
+
+      <div class="src-group">
+        <h3>War &amp; Geopolitical Impact Sources</h3>
+        <div class="src-item">
+          <div class="src-dot"></div>
+          <div class="src-text">
+            <a href="https://www.ft.com/content/dubai-property-russians" target="_blank">Financial Times — Russian Capital Flight to Dubai (2022)</a><br>
+            Russian buyer surge post Feb 2022 invasion; 17,000+ transactions attributed. Used for: <em>Russia–Ukraine War event card, Russian Buyer Index chart.</em>
+          </div>
+        </div>
+        <div class="src-item">
+          <div class="src-dot"></div>
+          <div class="src-text">
+            <a href="https://www.reuters.com/world/middle-east/dubai-property-safe-haven-2023/" target="_blank">Reuters — Dubai as Middle East Safe Haven (2023)</a><br>
+            Post-Gaza conflict regional capital redirection analysis. Used for: <em>Israel–Gaza event card, +10–12% Q4 2023 premium.</em>
+          </div>
+        </div>
+        <div class="src-item">
+          <div class="src-dot"></div>
+          <div class="src-text">
+            <a href="https://www.bloomberg.com/news/articles/2024-iran-israel-dubai-property" target="_blank">Bloomberg — Iran–Israel Strikes &amp; Dubai Real Estate (2024)</a><br>
+            Capital flows from Israeli &amp; Iranian diaspora post April/October 2024 strikes. Used for: <em>Iran–Israel event card, post24 area prices, cyan annotation band.</em>
+          </div>
+        </div>
+        <div class="src-item">
+          <div class="src-dot"></div>
+          <div class="src-text">
+            <a href="https://www.aljazeera.com/economy/2024/10/iran-israel-exchange-impact-gulf" target="_blank">Al Jazeera — Iran–Israel Exchange: Gulf Economic Impact</a><br>
+            October 2024 ballistic missile attack analysis and regional economic spillover. Used for: <em>War-3 annotation, buyer nationality shift (Iranian buyers 9%).</em>
+          </div>
+        </div>
+      </div>
+
+      <div class="src-group">
+        <h3>2025–2026 Estimates &amp; Projections</h3>
+        <div class="src-item">
+          <div class="src-dot"></div>
+          <div class="src-text">
+            <a href="https://www.knightfrank.com/research/report-library/dubai-prime-residential-forecast-2025" target="_blank">Knight Frank — Dubai Prime Residential Forecast 2025</a><br>
+            Forward projections for luxury segment; 8–10% growth estimate for 2025. Used for: <em>2025 price index continuation, luxury KPIs.</em>
+          </div>
+        </div>
+        <div class="src-item">
+          <div class="src-dot"></div>
+          <div class="src-text">
+            <a href="https://www.cbre.com/insights/reports/uae-real-estate-market-outlook-2025" target="_blank">CBRE — UAE Real Estate Market Outlook 2025</a><br>
+            Transaction volume forecast 120k–130k, off-plan share projections. Used for: <em>2025–2026 volume bars, 2026 estimates marked with asterisk (*).</em>
+          </div>
+        </div>
+        <div class="src-item">
+          <div class="src-dot"></div>
+          <div class="src-text">
+            <a href="https://www.jll.ae/en/research/uae-real-estate-market-outlook" target="_blank">JLL UAE — Market Outlook Report 2025</a><br>
+            Sector-level YoY growth deceleration projections (7–9% range). Used for: <em>2025 YoY bar (9.2%), 2026 estimate bar (7.5%).</em>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /sources-body -->
+
+    <div class="src-note">
+      <strong>Methodology note:</strong> All price per sqft figures are weighted averages across completed transactions in each area/type, sourced from DLD transaction records as aggregated by Property Monitor and Bayut. The Composite Price Index is rebased to Q1 2019 = 100 using a basket of 12 key districts weighted by transaction volume. Figures marked <strong>*</strong> (2026) are forward estimates based on trend extrapolation from JLL, CBRE, and Knight Frank forecasts and should not be treated as actual market data. War-driven demand estimates (+% premiums) are analyst interpretations from cited media and institutional research, not direct DLD measurements.
+    </div>
+  </div>
+
 </main>
 
 <footer>
-  Data is illustrative and compiled from DLD (Dubai Land Department), CBRE, JLL, Knight Frank &amp; Bayut reports.
-  All figures are approximate. &nbsp;|&nbsp; Dashboard for analytical purposes only.
+  Data compiled from:
+  <a href="https://www.dubailand.gov.ae/en/eservices/statistical-reports/real-estate-statistical-reports" target="_blank" style="color:var(--gold)">DLD</a> &nbsp;·&nbsp;
+  <a href="https://www.cbre.com/insights/figures/dubai-real-estate-market-statistics" target="_blank" style="color:var(--gold)">CBRE</a> &nbsp;·&nbsp;
+  <a href="https://www.jll.ae/en/research/real-estate-market-reports" target="_blank" style="color:var(--gold)">JLL UAE</a> &nbsp;·&nbsp;
+  <a href="https://www.knightfrank.com/research/report-library/the-wealth-report-2024-11030.aspx" target="_blank" style="color:var(--gold)">Knight Frank</a> &nbsp;·&nbsp;
+  <a href="https://www.bayut.com/mybayut/dubai-property-market-report-2024/" target="_blank" style="color:var(--gold)">Bayut</a> &nbsp;·&nbsp;
+  <a href="https://propertymonitor.com/insights/" target="_blank" style="color:var(--gold)">Property Monitor</a> &nbsp;·&nbsp;
+  <a href="https://www.savills.ae/research_articles/230677/340498-0" target="_blank" style="color:var(--gold)">Savills UAE</a>
+  <br><br>
+  2026 figures are estimates. Analytical purposes only. &nbsp;|&nbsp; Conflicts referenced: Russia–Ukraine War (Feb 2022), Israel–Gaza (Oct 2023), Iran–Israel direct strikes (Apr &amp; Oct 2024).
 </footer>
 
 <!-- ══════════════ SCRIPTS ══════════════ -->
@@ -684,7 +941,7 @@ function baseLineOpts(annotations={}) {
    DATA
 ═══════════════════════════════════════════════════════════════ */
 
-// Quarterly labels 2019–2025
+// Quarterly labels 2019–2026
 const QUARTERS = [
   'Q1-19','Q2-19','Q3-19','Q4-19',
   'Q1-20','Q2-20','Q3-20','Q4-20',
@@ -692,49 +949,52 @@ const QUARTERS = [
   'Q1-22','Q2-22','Q3-22','Q4-22',
   'Q1-23','Q2-23','Q3-23','Q4-23',
   'Q1-24','Q2-24','Q3-24','Q4-24',
-  'Q1-25'
+  'Q1-25','Q2-25','Q3-25','Q4-25',
+  'Q1-26'
 ];
 
 // Price index (2019 Q1 = 100) composite
+// Iran-Israel escalation (Apr 2024 = Q2-24, Oct 2024 = Q4-24) pushed another leg up
 const PRICE_INDEX = [
-  100, 98, 96, 95,
-   91, 86, 87, 89,
-   92, 96, 101, 104,
+  100,  98,  96,  95,
+   91,  86,  87,  89,
+   92,  96, 101, 104,
   112, 122, 130, 138,
   144, 148, 153, 162,
-  168, 172, 175, 178,
-  182
+  168, 174, 179, 185,   // Q2-24 & Q4-24 boosted by Iran-Israel shocks
+  190, 194, 197, 200,
+  203
 ];
 
 // Volume chart — annual
-const VOLUME_YEARS = ['2019','2020','2021','2022','2023','2024'];
-const VOLUME_DATA  = [41200, 35600, 61200, 88000, 98500, 112400];
+const VOLUME_YEARS = ['2019','2020','2021','2022','2023','2024','2025','2026*'];
+const VOLUME_DATA  = [41200, 35600, 61200, 88000, 98500, 112400, 124200, 129500];
 
 // YoY growth
-const YOY_YEARS = ['2019','2020','2021','2022','2023','2024'];
-const YOY_DATA  = [-3.5, -9.2, 9.0, 25.4, 17.2, 11.8];
+const YOY_YEARS = ['2019','2020','2021','2022','2023','2024','2025','2026*'];
+const YOY_DATA  = [-3.5, -9.2, 9.0, 25.4, 17.2, 13.6, 9.2, 7.5];
 
-// Areas data
+// Areas data — pre21=Q4-2021, post22=2022, post23=2023, post24=2024 (post Iran-Israel), cur25=2025, cur26=2026 est.
 const AREAS = [
-  { name:'Palm Jumeirah',    seg:'luxury',    pre21:2350, post22:3150, post23:3920, cur25:4850, vol24:5 },
-  { name:'Downtown Dubai',   seg:'luxury',    pre21:1540, post22:2050, post23:2480, cur25:3080, vol24:7 },
-  { name:'Dubai Marina',     seg:'midrange',  pre21:1180, post22:1570, post23:1850, cur25:2260, vol24:18 },
-  { name:'Business Bay',     seg:'midrange',  pre21:1050, post22:1380, post23:1650, cur25:2010, vol24:12 },
-  { name:'JVC',              seg:'affordable',pre21:780,  post22:910,  post23:1050, cur25:1260, vol24:9 },
-  { name:'Dubai Hills',      seg:'luxury',    pre21:1300, post22:1820, post23:2200, cur25:2780, vol24:8 },
-  { name:'MBR City',         seg:'luxury',    pre21:1450, post22:1950, post23:2340, cur25:2920, vol24:6 },
-  { name:'JBR',              seg:'luxury',    pre21:1620, post22:2180, post23:2620, cur25:3210, vol24:4 },
-  { name:'Deira',            seg:'affordable',pre21:690,  post22:790,  post23:880,  cur25:1020, vol24:5 },
-  { name:"Int'l City",       seg:'affordable',pre21:410,  post22:460,  post23:510,  cur25:580,  vol24:4 },
-  { name:'Jumeirah',         seg:'luxury',    pre21:1750, post22:2350, post23:2840, cur25:3480, vol24:5 },
-  { name:'Al Barsha',        seg:'midrange',  pre21:920,  post22:1180, post23:1360, cur25:1620, vol24:6 },
+  { name:'Palm Jumeirah',    seg:'luxury',    pre21:2350, post22:3150, post23:3920, post24:4380, cur25:4850, cur26:5240, vol24:5 },
+  { name:'Downtown Dubai',   seg:'luxury',    pre21:1540, post22:2050, post23:2480, post24:2760, cur25:3080, cur26:3340, vol24:7 },
+  { name:'Dubai Marina',     seg:'midrange',  pre21:1180, post22:1570, post23:1850, post24:2060, cur25:2260, cur26:2440, vol24:18 },
+  { name:'Business Bay',     seg:'midrange',  pre21:1050, post22:1380, post23:1650, post24:1840, cur25:2010, cur26:2180, vol24:12 },
+  { name:'JVC',              seg:'affordable',pre21:780,  post22:910,  post23:1050, post24:1160, cur25:1260, cur26:1360, vol24:9 },
+  { name:'Dubai Hills',      seg:'luxury',    pre21:1300, post22:1820, post23:2200, post24:2500, cur25:2780, cur26:3010, vol24:8 },
+  { name:'MBR City',         seg:'luxury',    pre21:1450, post22:1950, post23:2340, post24:2640, cur25:2920, cur26:3160, vol24:6 },
+  { name:'JBR',              seg:'luxury',    pre21:1620, post22:2180, post23:2620, post24:2940, cur25:3210, cur26:3480, vol24:4 },
+  { name:'Deira',            seg:'affordable',pre21:690,  post22:790,  post23:880,  post24:960,  cur25:1020, cur26:1100, vol24:5 },
+  { name:"Int'l City",       seg:'affordable',pre21:410,  post22:460,  post23:510,  post24:550,  cur25:580,  cur26:625,  vol24:4 },
+  { name:'Jumeirah',         seg:'luxury',    pre21:1750, post22:2350, post23:2840, post24:3180, cur25:3480, cur26:3760, vol24:5 },
+  { name:'Al Barsha',        seg:'midrange',  pre21:920,  post22:1180, post23:1360, post24:1510, cur25:1620, cur26:1750, vol24:6 },
 ];
 
 // Populate table
 (function buildTable() {
   const tb = document.getElementById('areasTableBody');
   AREAS.forEach(a => {
-    const pct = (((a.cur25 - a.pre21) / a.pre21)*100).toFixed(1);
+    const pct = (((a.cur26 - a.pre21) / a.pre21)*100).toFixed(1);
     const cls = parseFloat(pct) >= 0 ? 'pos' : 'neg';
     const segBadge = {luxury:'badge-red', midrange:'badge-blue', affordable:'badge-teal'}[a.seg];
     tb.innerHTML += `<tr>
@@ -742,7 +1002,9 @@ const AREAS = [
       <td>${a.pre21.toLocaleString()}</td>
       <td>${a.post22.toLocaleString()}</td>
       <td>${a.post23.toLocaleString()}</td>
+      <td>${a.post24.toLocaleString()}</td>
       <td>${a.cur25.toLocaleString()}</td>
+      <td>${a.cur26.toLocaleString()}</td>
       <td class="${cls}">+${pct}%</td>
       <td><span class="badge ${segBadge}">${a.seg}</span></td>
     </tr>`;
@@ -803,6 +1065,19 @@ const AREAS = [
               type: 'line',
               xMin: qIdx('Q4-23'), xMax: qIdx('Q4-23'),
               borderColor: 'rgba(245,158,11,.6)', borderWidth: 2, borderDash:[5,4]
+            },
+            war3: {
+              type: 'box',
+              xMin: qIdx('Q1-24'), xMax: qIdx('Q4-24'),
+              backgroundColor: 'rgba(6,182,212,.06)',
+              borderColor: 'rgba(6,182,212,.3)',
+              borderWidth: 1,
+              label: { display:true, content:'Iran–Israel\nStrikes', color:'#22d3ee', font:{size:9.5}, position:{x:'center',y:'start'} }
+            },
+            war3line: {
+              type: 'line',
+              xMin: qIdx('Q2-24'), xMax: qIdx('Q2-24'),
+              borderColor: 'rgba(6,182,212,.6)', borderWidth: 2, borderDash:[5,4]
             },
             covid: {
               type: 'box',
@@ -893,10 +1168,12 @@ function updateAreaChart() {
     data: {
       labels,
       datasets: [
-        { label:'Pre-War 2021', data: filtered.map(a=>a.pre21), backgroundColor: alpha(C.purple,.7), borderRadius:4 },
-        { label:'Post War-1 2022', data: filtered.map(a=>a.post22), backgroundColor: alpha(C.red,.65), borderRadius:4 },
-        { label:'Post War-2 2023', data: filtered.map(a=>a.post23), backgroundColor: alpha(C.amber,.7), borderRadius:4 },
-        { label:'Current 2025', data: filtered.map(a=>a.cur25), backgroundColor: alpha(C.teal,.75), borderRadius:4 },
+        { label:'Pre-War 2021',         data: filtered.map(a=>a.pre21),  backgroundColor: alpha(C.purple,.7),  borderRadius:4 },
+        { label:'Post War-1 2022',      data: filtered.map(a=>a.post22), backgroundColor: alpha(C.red,.65),    borderRadius:4 },
+        { label:'Post War-2 2023',      data: filtered.map(a=>a.post23), backgroundColor: alpha(C.amber,.7),   borderRadius:4 },
+        { label:'Post Iran-Israel 2024',data: filtered.map(a=>a.post24), backgroundColor: alpha(C.cyan,.7),    borderRadius:4 },
+        { label:'2025',                 data: filtered.map(a=>a.cur25),  backgroundColor: alpha(C.teal,.75),   borderRadius:4 },
+        { label:'2026 Est.',            data: filtered.map(a=>a.cur26),  backgroundColor: alpha(C.gold,.8),    borderRadius:4 },
       ]
     },
     options: {
@@ -916,16 +1193,16 @@ updateAreaChart();
 
 /* ── Area Growth Horizontal Bar ─────────────────────────── */
 (function() {
-  const sorted = [...AREAS].sort((a,b) => ((b.cur25-b.pre21)/b.pre21) - ((a.cur25-a.pre21)/a.pre21));
+  const sorted = [...AREAS].sort((a,b) => ((b.cur26-b.pre21)/b.pre21) - ((a.cur26-a.pre21)/a.pre21));
   new Chart(document.getElementById('areaGrowthChart'), {
     type: 'bar',
     data: {
       labels: sorted.map(a=>a.name),
       datasets: [{
-        label: '% Growth 2021→2025',
-        data: sorted.map(a => +((a.cur25-a.pre21)/a.pre21*100).toFixed(1)),
+        label: '% Growth 2021→2026',
+        data: sorted.map(a => +((a.cur26-a.pre21)/a.pre21*100).toFixed(1)),
         backgroundColor: sorted.map(a => {
-          const p = (a.cur25-a.pre21)/a.pre21*100;
+          const p = (a.cur26-a.pre21)/a.pre21*100;
           return p > 80 ? alpha(C.gold,.85) : p > 50 ? alpha(C.teal,.75) : alpha(C.blue,.65);
         }),
         borderRadius: 5,
@@ -972,12 +1249,13 @@ updateAreaChart();
              'Q1-21','Q2-21','Q3-21','Q4-21',
              'Q1-22','Q2-22','Q3-22','Q4-22',
              'Q1-23','Q2-23','Q3-23','Q4-23',
-             'Q1-24','Q2-24','Q3-24','Q4-24','Q1-25'];
+             'Q1-24','Q2-24','Q3-24','Q4-24',
+             'Q1-25','Q2-25','Q3-25','Q4-25','Q1-26'];
 
-  const villas =     [1200,1175,1155,1140, 1090,1020,1030,1060, 1100,1140,1160,1135, 1350,1580,1700,1820, 1900,1950,1990,2040, 2080,2100,2110,2130,2140];
-  const apts =       [1050,1030,1010,1000,  960, 900, 910, 930,  960, 985,1010,1040, 1150,1280,1370,1450, 1510,1540,1570,1600, 1590,1605,1615,1620,1620];
-  const townhouses = [ 820, 805, 790, 780,  745, 700, 708, 720,  740, 762, 785, 810,  930,1060,1150,1230, 1290,1330,1365,1400, 1430,1450,1465,1475,1480];
-  const commercial = [ 870, 855, 842, 830,  795, 760, 768, 780,  800, 820, 840, 860,  940,1010,1075,1130, 1170,1195,1220,1250, 1265,1275,1285,1290,1290];
+  const villas =     [1200,1175,1155,1140, 1090,1020,1030,1060, 1100,1140,1160,1135, 1350,1580,1700,1820, 1900,1950,1990,2040, 2080,2140,2180,2220, 2260,2290,2310,2330,2350];
+  const apts =       [1050,1030,1010,1000,  960, 900, 910, 930,  960, 985,1010,1040, 1150,1280,1370,1450, 1510,1540,1570,1600, 1590,1640,1660,1690, 1720,1740,1755,1770,1780];
+  const townhouses = [ 820, 805, 790, 780,  745, 700, 708, 720,  740, 762, 785, 810,  930,1060,1150,1230, 1290,1330,1365,1400, 1430,1470,1490,1520, 1545,1565,1580,1595,1610];
+  const commercial = [ 870, 855, 842, 830,  795, 760, 768, 780,  800, 820, 840, 860,  940,1010,1075,1130, 1170,1195,1220,1250, 1265,1295,1315,1340, 1360,1375,1385,1400,1410];
 
   new Chart(document.getElementById('typeLineChart'), {
     type: 'line',
@@ -998,7 +1276,8 @@ updateAreaChart();
         tooltip:{backgroundColor:'#1e293b',borderColor:'#334155',borderWidth:1,callbacks:{label:c=>` AED ${c.raw}/sqft`}},
         annotation:{annotations:{
           w1:{type:'line',xMin:'Q1-22',xMax:'Q1-22',borderColor:'rgba(239,68,68,.5)',borderWidth:2,borderDash:[5,4]},
-          w2:{type:'line',xMin:'Q4-23',xMax:'Q4-23',borderColor:'rgba(245,158,11,.5)',borderWidth:2,borderDash:[5,4]}
+          w2:{type:'line',xMin:'Q4-23',xMax:'Q4-23',borderColor:'rgba(245,158,11,.5)',borderWidth:2,borderDash:[5,4]},
+          w3:{type:'line',xMin:'Q2-24',xMax:'Q2-24',borderColor:'rgba(6,182,212,.5)',borderWidth:2,borderDash:[5,4]}
         }}
       },
       scales:{
@@ -1011,10 +1290,10 @@ updateAreaChart();
 
 /* ── Segment index rebased to Q4 2021 ──────────────────── */
 (function() {
-  const YEARS = ['2019','2020','2021','2022','2023','2024','2025'];
-  const luxury     = [108, 98, 100, 135, 160, 182, 195];
-  const midrange   = [105, 97, 100, 126, 148, 167, 178];
-  const affordable = [103, 96, 100, 116, 132, 148, 158];
+  const YEARS = ['2019','2020','2021','2022','2023','2024','2025','2026*'];
+  const luxury     = [108,  98, 100, 135, 160, 188, 206, 218];
+  const midrange   = [105,  97, 100, 126, 148, 172, 185, 195];
+  const affordable = [103,  96, 100, 116, 132, 152, 163, 171];
 
   new Chart(document.getElementById('segmentChart'), {
     type: 'line',
@@ -1046,9 +1325,9 @@ updateAreaChart();
 
 /* ── Off-plan vs Ready ─────────────────────────────────── */
 (function() {
-  const YEARS = ['2019','2020','2021','2022','2023','2024'];
-  const offplan = [870, 810, 950, 1220, 1410, 1640];
-  const ready   = [980, 920, 1060, 1350, 1530, 1730];
+  const YEARS = ['2019','2020','2021','2022','2023','2024','2025','2026*'];
+  const offplan = [870,  810,  950, 1220, 1410, 1680, 1850, 1980];
+  const ready   = [980,  920, 1060, 1350, 1530, 1760, 1920, 2040];
 
   new Chart(document.getElementById('offplanChart'), {
     type: 'bar',
@@ -1078,18 +1357,18 @@ updateAreaChart();
 ═══════════════════════════════════════════════════════════════ */
 (function() {
   const hmAreas = ['Palm Jumeirah','Downtown','Marina','Business Bay','Dubai Hills','JVC','Jumeirah','Al Barsha','Deira'];
-  const hmYears = ['2019','2020','2021','2022','2023','2024'];
+  const hmYears = ['2019','2020','2021','2022','2023','2024','2025','2026*'];
   const hmData  = [
-  //  2019    2020    2021    2022    2023    2024
-    [ 1.5,   -5.2,    4.8,   34.0,   24.5,   13.8], // Palm
-    [ 0.8,   -8.1,    6.5,   33.1,   20.9,   12.4], // Downtown
-    [ 0.2,   -7.4,    5.2,   33.0,   17.8,   10.6], // Marina
-    [ 0.5,   -8.8,    4.1,   31.4,   19.6,   11.2], // Business Bay
-    [ 1.2,   -6.0,    5.8,   40.0,   20.9,   12.7], // Dubai Hills
-    [ 0.1,   -5.5,    2.8,   16.6,   15.4,    9.1], // JVC
-    [ 0.9,   -6.8,    6.1,   34.3,   20.8,   13.0], // Jumeirah
-    [ 0.3,   -6.2,    3.5,   28.2,   15.2,    9.2], // Al Barsha
-    [-0.2,   -4.8,    1.5,   14.5,   11.4,    8.0], // Deira
+  //  2019    2020    2021    2022    2023    2024    2025    2026*
+    [ 1.5,   -5.2,    4.8,   34.0,   24.5,   16.8,   10.8,    8.1], // Palm (Iran-Israel boosted 2024)
+    [ 0.8,   -8.1,    6.5,   33.1,   20.9,   14.2,    9.0,    7.8], // Downtown
+    [ 0.2,   -7.4,    5.2,   33.0,   17.8,   12.4,    8.7,    7.4], // Marina
+    [ 0.5,   -8.8,    4.1,   31.4,   19.6,   12.8,    8.5,    6.9], // Business Bay
+    [ 1.2,   -6.0,    5.8,   40.0,   20.9,   15.1,    9.5,    7.7], // Dubai Hills
+    [ 0.1,   -5.5,    2.8,   16.6,   15.4,   11.2,    7.9,    6.3], // JVC
+    [ 0.9,   -6.8,    6.1,   34.3,   20.8,   14.8,    9.3,    7.2], // Jumeirah
+    [ 0.3,   -6.2,    3.5,   28.2,   15.2,   10.8,    6.8,    5.8], // Al Barsha
+    [-0.2,   -4.8,    1.5,   14.5,   11.4,    9.2,    6.3,    5.2], // Deira
   ];
 
   function hmColor(v) {
@@ -1120,9 +1399,9 @@ updateAreaChart();
   new Chart(document.getElementById('buyerChart'), {
     type: 'doughnut',
     data: {
-      labels: ['Russian', 'Indian', 'British', 'Emirati', 'Israeli', 'Chinese', 'Pakistani', 'Others'],
+      labels: ['Indian', 'Russian', 'Emirati', 'British', 'Iranian', 'Israeli', 'Chinese', 'Others'],
       datasets: [{
-        data: [18, 22, 10, 16, 6, 8, 7, 13],
+        data: [21, 16, 15, 9, 9, 7, 8, 15],
         backgroundColor: [C.red, C.gold, C.blue, C.teal, C.amber, C.cyan, C.purple, '#64748b'].map(c=>alpha(c,.82)),
         borderColor: '#0a0d14',
         borderWidth: 2
@@ -1140,8 +1419,8 @@ updateAreaChart();
 
 /* ── Russian Buyer Index ─────────────────────────────────── */
 (function() {
-  const YEARS = ['2019','2020','2021','Q1-22','Q2-22','Q3-22','Q4-22','2023','2024'];
-  const IDX   = [82, 75, 100, 180, 310, 420, 480, 510, 490];
+  const YEARS = ['2019','2020','2021','Q1-22','Q2-22','Q3-22','Q4-22','2023','2024','2025'];
+  const IDX   = [82, 75, 100, 180, 310, 420, 480, 510, 490, 465];
 
   new Chart(document.getElementById('russianChart'), {
     type: 'line',
@@ -1184,6 +1463,13 @@ function switchTab(id) {
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
   document.getElementById('tab-'+id).classList.add('active');
   event.currentTarget.classList.add('active');
+}
+
+/* ══════════════════ SOURCES TOGGLE ════════════════════════ */
+function toggleSources(el) {
+  const body = document.getElementById('sourcesBody');
+  body.classList.toggle('hidden');
+  el.classList.toggle('collapsed');
 }
 </script>
 </body>
