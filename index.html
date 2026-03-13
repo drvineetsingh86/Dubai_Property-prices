@@ -409,6 +409,38 @@
   </div>
 </header>
 
+<!-- ══════════════ TRADINGVIEW CHART ══════════════ -->
+<div style="background:#111827;border-bottom:1px solid #1e293b;padding:24px 40px;">
+  <div style="max-width:1600px;margin:0 auto;">
+    <div style="margin-bottom:12px;display:flex;align-items:center;gap:10px;">
+      <span style="color:#d4a53a;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;">Live Market</span>
+      <span style="color:#475569;font-size:13px;">DFM Real Estate Index (DFMREI)</span>
+    </div>
+    <!-- TradingView Widget BEGIN -->
+    <div class="tradingview-widget-container" style="height:460px;">
+      <div id="tradingview_dfmrei" style="height:100%;"></div>
+      <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+      <script type="text/javascript">
+        new TradingView.widget({
+          "autosize": true,
+          "symbol": "DFM:DFMREI",
+          "interval": "D",
+          "timezone": "Asia/Dubai",
+          "theme": "dark",
+          "style": "1",
+          "locale": "en",
+          "toolbar_bg": "#111827",
+          "enable_publishing": false,
+          "allow_symbol_change": false,
+          "save_image": false,
+          "container_id": "tradingview_dfmrei"
+        });
+      </script>
+    </div>
+    <!-- TradingView Widget END -->
+  </div>
+</div>
+
 <!-- ══════════════ MAIN ══════════════ -->
 <main>
 
